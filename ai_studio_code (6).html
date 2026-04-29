@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMIM VAI PREMIUM STEP MAKER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* প্রিমিয়াম গ্লোয়িং কন্টেইনার */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: linear-gradient(145deg, #111, #000);
+            padding: 25px;
+            border-radius: 25px;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 25px #00ffff66, inset 0 0 15px #00ffff11;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* লোগো এনিমেশন */
+        .logo-img {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            border: 3px solid #ffcc00;
+            margin-bottom: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 20px #ffcc00;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.08); filter: brightness(1.3); box-shadow: 0 0 35px #ffcc00; }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+
+        /* নাম এক লাইনে রাখার স্টাইল */
+        .title {
+            font-size: 15px;
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: bold;
+            white-space: nowrap; 
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+        }
+
+        /* বাটন স্টাইল: Joined channel */
+        .join-btn {
+            display: block;
+            background: linear-gradient(90deg, #0088cc, #00c6ff);
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            box-shadow: 0 0 20px #ff0000aa;
+            border: 2px solid #ff0000;
+            transition: 0.4s;
+            letter-spacing: 1px;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px #ff0000;
+            filter: brightness(1.2);
+        }
+
+        .step-text {
+            color: #2b5eff;
+            font-size: 26px;
+            font-weight: 900;
+            margin: 25px 0;
+            text-shadow: 0 0 20px #2b5eff;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ff00;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 17px;
+            outline: none;
+            box-shadow: 0 0 12px #00ff0044;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            box-shadow: 0 0 25px #00ff0088;
+            border-color: #fff;
+            background: #111;
+        }
+
+        input::placeholder {
+            color: #888;
+            font-size: 15px;
+        }
+
+        /* ক্যালকুলেট বাটন */
+        .calculate-btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 2px solid #0033ff;
+            border-radius: 18px;
+            color: #fff;
+            font-size: 19px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 0 20px #0033ff99;
+            transition: 0.5s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .calculate-btn:hover {
+            background: #0033ff;
+            box-shadow: 0 0 40px #0033ff;
+            transform: scale(1.02);
+        }
+
+        /* রেজাল্ট সেকশন */
+        #result {
+            margin-top: 25px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            display: none;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step-row:last-child {
+            border-bottom: none;
+        }
+
+        .step-label { color: #00ff00; font-weight: 600; font-size: 16px; }
+        .step-value { color: #fff; font-weight: 800; font-size: 16px; }
+        
+        .res-title { 
+            text-align: center; 
+            color: #ffd700; 
+            margin-bottom: 15px; 
+            text-shadow: 0 0 10px #ffd700;
+            font-size: 18px;
+        }
+
+        /* ছোট মোবাইলের জন্য নাম ছোট করা */
+        @media (max-width: 380px) {
+            .title { font-size: 12px; }
+            .step-text { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <img src="https://i.ibb.co.com/WXDQjwv/IMG-20260429-102514-172.webp" alt="Logo" class="logo-img">
+        <div class="title">𓊈𒆜𝑻𝑨𝑴𝑰𝑴 𝑽𝑨𝑰♛𝑳𝑬𝑨𝑫𝑬𝑹♡゙๋_𝐂.𝐄.𝐎𒆜𓊉</div>
+        <!-- বাটন টেক্সট পরিবর্তন করা হয়েছে -->
+        <a href="https://t.me/CEO_TRADER_07" target="_blank" class="join-btn">Joined channel</a>
+    </div>
+
+    <div class="step-text">Step হিসাব করুন</div>
+
+    <div class="input-group">
+        <input type="number" id="balance" placeholder="মোট ব্যালেন্স (যেমন: ৫০০০)">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="steps" placeholder="মোট Step (যেমন: ৭)">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateSteps()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateSteps() {
+        const balance = parseFloat(document.getElementById('balance').value);
+        const stepCount = parseInt(document.getElementById('steps').value);
+        const resultDiv = document.getElementById('result');
+
+        if (isNaN(balance) || isNaN(stepCount) || stepCount <= 0) {
+            alert("দয়া করে সঠিক ব্যালেন্স এবং স্টেপ সংখ্যা দিন!");
+            return;
+        }
+
+        resultDiv.innerHTML = "";
+        resultDiv.style.display = "block";
+
+        // Martingale Factor
+        let multiplier = 2.2; 
+        let sumOfRatios = 0;
+        for (let i = 0; i < stepCount; i++) {
+            sumOfRatios += Math.pow(multiplier, i);
+        }
+
+        let unit = balance / sumOfRatios;
+
+        let outputHtml = "<div class='res-title'>✨ আপনার ট্রেডিং প্ল্যান ✨</div>";
+        
+        for (let i = 1; i <= stepCount; i++) {
+            let amount = (unit * Math.pow(multiplier, i - 1)).toFixed(2);
+            outputHtml += `
+                <div class="step-row">
+                    <span class="step-label">Step ${i}</span>
+                    <span class="step-value">৳ ${amount}</span>
+                </div>
+            `;
+        }
+
+        resultDiv.innerHTML = outputHtml;
+        
+        // অটো স্ক্রোল টু রেজাল্ট
+        window.scrollTo({
+            top: resultDiv.offsetTop,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
